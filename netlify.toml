@@ -1,0 +1,22 @@
+# Netlify – sito statico GR Padova GIF 2026
+# Produzione = branch main ; Sviluppo = branch develop (branch deploy)
+# Nessuna build: il sito è HTML statico nella root.
+
+[build]
+  publish = "."
+  command = ""
+
+# Impostazioni valide per la produzione (branch main)
+[context.production.environment]
+  AMBIENTE = "produzione"
+
+# Impostazioni per il branch di sviluppo (develop -> URL staging dedicato)
+[context.develop.environment]
+  AMBIENTE = "sviluppo"
+
+# Header di sicurezza di base
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
